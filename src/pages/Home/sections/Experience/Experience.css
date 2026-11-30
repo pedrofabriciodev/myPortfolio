@@ -1,0 +1,6 @@
+.experience-section { background: var(--color-surface); }
+.featured-projects { display: grid; gap: 24px; margin-top: 32px; }
+
+@media (max-width: 760px) {
+  .experience-section { padding-top: 40px; }
+}

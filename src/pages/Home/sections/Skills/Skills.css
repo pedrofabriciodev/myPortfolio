@@ -1,0 +1,8 @@
+.skills-section { padding-bottom: 88px; }
+.skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 90px; margin-top: 32px; }
+.skill-groups h3 { margin-bottom: 12px; font-size: 1rem; font-weight: 500; }
+
+@media (max-width: 760px) {
+  .skills-section { padding-bottom: 60px; }
+  .skill-groups { grid-template-columns: 1fr; gap: 26px; }
+}

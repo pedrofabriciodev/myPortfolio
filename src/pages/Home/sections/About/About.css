@@ -1,0 +1,12 @@
+.about-section { border-top: 1px solid var(--color-border); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; }
+.about-description { max-width: 56ch; margin-top: 28px; color: var(--color-muted); line-height: 1.9; }
+.education h3 { font-size: 1.125rem; font-weight: 500; margin-bottom: 26px; }
+.education article + article { margin-top: 26px; }
+.education-period { font-size: .875rem; color: var(--color-muted); margin-bottom: 6px; }
+.education h4 { font-size: 1rem; line-height: 1.6; font-weight: 500; }
+.education-school { margin-top: 6px; color: var(--color-muted); font-size: .875rem; }
+
+@media (max-width: 760px) {
+  .about-layout { grid-template-columns: 1fr; gap: 44px; }
+}

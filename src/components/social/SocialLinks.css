@@ -1,0 +1,17 @@
+.platform-links { display: flex; align-items: center; gap: 12px; }
+.platform-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 5px;
+  color: var(--color-muted);
+  transition: color 180ms, background 180ms, transform 180ms;
+}
+.platform-links svg { font-size: 25px; }
+.platform-links a:hover, .platform-links a:focus-visible {
+  color: var(--color-accent);
+  background: rgba(124, 163, 255, .08);
+  transform: translateY(-3px);
+}
