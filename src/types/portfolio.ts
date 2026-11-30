@@ -1,28 +1,29 @@
-export interface ProjectLink {
-  href: string;
-  label: string;
-}
+export type FeaturedProjectId = 'navelaw' | 'imap' | 'economic-api' | 'llm-tests';
+export type ProjectId = 'qatu' | 'api-test-framework' | 'multiplayer';
+export type EducationId = 'software-engineering' | 'systems-development' | 'computer-networks';
+export type SkillGroupId = 'frontend' | 'backend' | 'delivery' | 'additional';
 
 export interface FeaturedProject {
-  id: string;
-  name: string;
-  category: string;
-  period?: string;
-  summary: string;
-  detailTitle?: string;
-  details: string[];
+  id: FeaturedProjectId;
   technologies: string[];
-  note?: string;
-  link?: ProjectLink;
+  link?: { href: string };
   status?: 'planejado';
   published: boolean;
 }
 
 export interface Project {
-  name: string;
-  category: string;
-  description: string;
+  id: ProjectId;
   technologies: string[];
-  contribution: string;
   published: boolean;
+}
+
+export interface Education {
+  id: EducationId;
+  period: string;
+  school: string;
+}
+
+export interface SkillGroup {
+  id: SkillGroupId;
+  technologies: string[];
 }

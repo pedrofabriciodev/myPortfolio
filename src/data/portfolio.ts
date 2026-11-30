@@ -1,27 +1,16 @@
-import type { FeaturedProject, Project } from '../types/portfolio';
+import type { FeaturedProject, Project, Education, SkillGroup } from '../types/portfolio';
 
 export const profile = {
   "email": "pedrofabriciodev@gmail.com",
   "github": "https://github.com/pedrofabriciodev",
   "linkedin": "https://www.linkedin.com/in/pedrofabriciodev",
   "resume": "https://drive.google.com/file/d/1zCkQj-szhuDAMKzB3yrjmAJrazqTkfLD/view?usp=sharing",
-  "name": "Pedro Rodrigues",
-  "role": "Desenvolvedor Full Stack"
+  "name": "Pedro Rodrigues"
 };
 
 export const experiences: FeaturedProject[] = [
   {
     "id": "navelaw",
-    "name": "NaveLaw360",
-    "category": "SaaS jurídico",
-    "period": "Fev — Mai 2026",
-    "summary": "Plataforma SaaS multi-tenant para gestão de escritórios de advocacia. Participei do desenvolvimento e da manutenção da aplicação entre fevereiro e maio de 2026.",
-    "detailTitle": "Minha atuação",
-    "details": [
-      "Integração entre interfaces React e APIs em Node.js, com Express e tRPC.",
-      "Persistência em PostgreSQL e gerenciamento de migrations com Drizzle ORM.",
-      "Integrações externas via webhooks e investigação de problemas em produção."
-    ],
     "technologies": [
       "React",
       "TypeScript",
@@ -36,19 +25,10 @@ export const experiences: FeaturedProject[] = [
       "VPS",
       "Docker"
     ],
-    "note": "Código privado",
     "published": true
   },
   {
     "id": "imap",
-    "name": "IMAP STORIES",
-    "category": "Produtos de software",
-    "summary": "Iniciativa de tecnologia com frentes de coworking, e-commerce e gestão. Minha participação envolve decisões técnicas e desenvolvimento de produtos e da presença institucional.",
-    "detailTitle": "Produtos e presença digital",
-    "details": [
-      "Site institucional com Next.js e domínio próprio.",
-      "Infraestrutura com Cloudflare, DNS, HTTPS e e-mail corporativo."
-    ],
     "technologies": [
       "Next.js · site institucional",
       "Cloudflare",
@@ -56,21 +36,12 @@ export const experiences: FeaturedProject[] = [
       "Domínio próprio"
     ],
     "link": {
-      "href": "https://imapstories.com.br",
-      "label": "Site institucional"
+      "href": "https://imapstories.com.br"
     },
     "published": true
   },
   {
     "id": "economic-api",
-    "name": "Brazil Economic Data API",
-    "category": "API de indicadores econômicos",
-    "summary": "API pública de indicadores econômicos brasileiros, com uma interface REST padronizada para dados do IBGE, Banco Central e ANP.",
-    "details": [
-      "Coleta e normalização de indicadores de fontes oficiais.",
-      "Séries históricas em PostgreSQL, com consultas por período e localização.",
-      "Arquitetura modular, API Key, limites de consumo e documentação OpenAPI."
-    ],
     "technologies": [
       "Node.js",
       "TypeScript",
@@ -88,14 +59,6 @@ export const experiences: FeaturedProject[] = [
   },
   {
     "id": "llm-tests",
-    "name": "Testes de API com LLM",
-    "category": "Automação de testes com IA",
-    "summary": "Geração de cenários de teste a partir de especificações OpenAPI, combinando modelos de linguagem com validação determinística dos contratos.",
-    "details": [
-      "Interpretação de endpoints, parâmetros, autenticação e schemas.",
-      "Validação dos cenários gerados em relação à especificação original.",
-      "Conversão dos cenários válidos em testes para visualização e exportação."
-    ],
     "technologies": [
       "React",
       "TypeScript",
@@ -112,65 +75,56 @@ export const experiences: FeaturedProject[] = [
 
 export const projects: Project[] = [
   {
-    "name": "Qatu Marketplace",
-    "category": "APLICAÇÃO WEB",
-    "description": "Marketplace desenvolvido em equipe, integrando autenticação, gerenciamento e comunicação em tempo real. Minha contribuição está concentrada no desenvolvimento frontend e na integração das interfaces com os serviços da aplicação.",
+    "id": "qatu",
     "technologies": [
       "React",
       "Keycloak",
       "Socket.IO",
       "Docker"
     ],
-    "contribution": "Contribuição frontend",
     "published": true
   },
   {
-    "name": "Framework de testes de API",
-    "category": "QUALIDADE DE SOFTWARE",
-    "description": "Framework de automação de testes de API com requisições HTTP, validações reutilizáveis e relatórios de execução. Participação em estruturação, documentação, implementação e execução de atividades de qualidade.",
+    "id": "api-test-framework",
     "technologies": [
       "JavaScript",
       "Axios",
       "Vitest"
     ],
-    "contribution": "Projeto colaborativo",
     "published": true
   },
   {
-    "name": "Jogos multiplayer em tempo real",
-    "category": "COMUNICAÇÃO EM TEMPO REAL",
-    "description": "Uno e Cara a Cara em aplicações multiplayer com comunicação bidirecional por WebSocket. Desenvolvimento colaborativo envolvendo eventos, comunicação entre jogadores e sincronização de ações nas partidas.",
+    "id": "multiplayer",
     "technologies": [
       "JavaScript",
       "WebSocket",
       "Cliente-servidor"
     ],
-    "contribution": "Projeto colaborativo",
     "published": true
   }
 ];
 
-export const education = [
+export const education: Education[] = [
   {
+    "id": "software-engineering",
     "period": "2025 — 2028",
-    "course": "Bacharelado em Engenharia de Software",
     "school": "Jala University"
   },
   {
+    "id": "systems-development",
     "period": "2023 — 2024",
-    "course": "Tecnólogo em Análise e Desenvolvimento de Sistemas",
     "school": "UNINASSAU"
   },
   {
+    "id": "computer-networks",
     "period": "2020 — 2022",
-    "course": "Técnico em Redes de Computadores",
     "school": "ETEPLAP"
   }
 ];
 
-export const skillGroups = [
+export const skillGroups: SkillGroup[] = [
   {
-    "name": "Frontend",
+    "id": "frontend",
     "technologies": [
       "React",
       "JavaScript",
@@ -180,7 +134,7 @@ export const skillGroups = [
     ]
   },
   {
-    "name": "Backend & dados",
+    "id": "backend",
     "technologies": [
       "Node.js",
       "Express",
@@ -190,7 +144,7 @@ export const skillGroups = [
     ]
   },
   {
-    "name": "Entrega & qualidade",
+    "id": "delivery",
     "technologies": [
       "Git",
       "Docker",
@@ -199,7 +153,7 @@ export const skillGroups = [
     ]
   },
   {
-    "name": "Conhecimentos complementares",
+    "id": "additional",
     "technologies": [
       "Java",
       "Spring Boot",

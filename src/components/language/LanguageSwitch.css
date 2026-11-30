@@ -1,0 +1,16 @@
+.language-switch {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted);
+  font-size: .875rem;
+  cursor: pointer;
+  text-underline-offset: 5px;
+  transition: color 180ms;
+}
+
+.language-switch:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}

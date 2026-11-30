@@ -12,6 +12,7 @@ npm run dev
 ```bash
 npm run build
 npm run preview
+npm test
 ```
 
 O build verifica o TypeScript e gera o site estático em `dist/`.
@@ -26,7 +27,9 @@ src/
     navbar/
     project/
     tech/
-  data/portfolio.ts    # Conteúdo, links e ordem dos projetos
+  contexts/            # Estado e preferência de idioma
+  data/portfolio.ts    # Dados compartilhados, links e ordem dos projetos
+  locales/             # Textos tipados em português e inglês
   pages/Home/
     Home.tsx           # Composição da página
     sections/          # Hero, Experience, Projects, About e Skills
@@ -41,12 +44,22 @@ Cada seção e componente possui seus estilos no próprio diretório. A aplicaç
 
 Em `src/data/portfolio.ts`:
 
-- `profile`: nome, cargo, currículo e canais de contato.
+- `profile`: nome, currículo e canais de contato.
 - `experiences`: experiências e projetos apresentados em destaque.
 - `projects`: projetos complementares.
 - `education` e `skillGroups`: formação e tecnologias.
 
 O campo `published` controla a exibição de cada projeto. Links externos são opcionais; projetos privados não precisam de repositório público.
+
+Os textos ficam em `src/locales/pt.ts` e `src/locales/en.ts`. Os identificadores ligam cada tradução aos dados compartilhados, e os tipos exigem conteúdo nos dois idiomas.
+
+## Idiomas
+
+O idioma principal do navegador determina a primeira visita: `pt`, `pt-BR` e outras variantes de português exibem português; os demais idiomas usam inglês. Não há consulta de IP, geolocalização ou serviço de tradução.
+
+A troca manual aparece apenas no rodapé. A escolha é salva em `localStorage` com a chave `portfolio.language` e tem prioridade nas próximas visitas. Se o armazenamento estiver bloqueado, a troca continua funcionando durante a visita. Título, descrição, metadados sociais e atributo `lang` acompanham o idioma ativo.
+
+O currículo atual está em português; a interface inglesa informa isso nos links. Para adicionar um projeto, mantenha links, tecnologias e publicação nos dados compartilhados e inclua as descrições nas duas traduções.
 
 ## Publicação
 
