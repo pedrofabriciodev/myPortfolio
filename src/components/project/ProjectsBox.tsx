@@ -1,37 +1,30 @@
-import Grid from '@mui/material/Grid2';
-import { styled } from "@mui/material"
-import { ReactNode } from "react"
+import { styled } from '@mui/material';
+import { ReactNode } from 'react';
+import { color } from '../../styles/tokens';
 
-interface StyledTechProps{
-  children: ReactNode
+interface ProjectsBoxProps {
+  children: ReactNode;
 }
 
+const ProjectsBox: React.FC<ProjectsBoxProps> = ({ children }) => {
+  return <StyleProject>{children}</StyleProject>;
+};
 
-const ProjectsBox: React.FC<StyledTechProps> = ({children}) => {
+const StyleProject = styled('div')(() => ({
+  background: color.surface,
+  border: `1px solid ${color.border}`,
+  borderRadius: '16px',
+  width: '100%',
+  height: '100%',
+  overflow: 'hidden',
+  transition: 'all 0.3s ease',
+  cursor: 'default',
+  '&:hover': {
+    border: `1px solid ${color.accentBorder}`,
+    background: color.surfaceHi,
+    transform: 'translateY(-4px)',
+    boxShadow: `0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px ${color.accentSoft}`,
+  },
+}));
 
-  
-
-
-    return (
-      <>
-          <Grid size={{xs:12, md:6}} >
-            <StyleProject>
-                {children}
-            </StyleProject>
-          </Grid> 
-       </>
-    )
-  }
-  
-
-  const StyleProject = styled("div")(({theme})=> ({
-    border: `1px solid ${theme.palette.primary.contrastText}`,
-    borderRadius: '3px',
-    width: "100%",
-    height:'100%',
-    padding:15,
-  }))
-
-  
-  export default ProjectsBox
-  
+export default ProjectsBox;

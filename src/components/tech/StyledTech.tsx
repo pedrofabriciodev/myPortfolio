@@ -1,44 +1,49 @@
-import Grid from '@mui/material/Grid2';
-import { styled } from "@mui/material"
-import { ReactNode } from "react"
+import { styled } from '@mui/material';
+import { ReactNode } from 'react';
+import { color, font } from '../../styles/tokens';
 
-interface StyledTechProps{
-  children: ReactNode
+interface StyledTechProps {
+  children: ReactNode;
+  icon?: ReactNode;
 }
 
+const StyledTech: React.FC<StyledTechProps> = ({ children, icon }) => {
+  return (
+    <StyleTech>
+      {icon && <IconWrapper>{icon}</IconWrapper>}
+      {children}
+    </StyleTech>
+  );
+};
 
-const StyledTech: React.FC<StyledTechProps> = ({children}) => {
+const StyleTech = styled('div')(() => ({
+  background: color.surface,
+  border: `1px solid ${color.border}`,
+  borderRadius: '10px',
+  padding: '10px 18px',
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '8px',
+  color: color.textMuted,
+  fontFamily: font.body,
+  fontWeight: 500,
+  fontSize: '0.875rem',
+  cursor: 'default',
+  transition: 'all 0.25s ease',
+  whiteSpace: 'nowrap',
+  '&:hover': {
+    border: `1px solid ${color.accentBorder}`,
+    color: color.accentHi,
+    background: color.accentSoft,
+    transform: 'translateY(-2px)',
+    boxShadow: `0 6px 20px ${color.accentSoft}`,
+  },
+}));
 
-  
+const IconWrapper = styled('span')(() => ({
+  display: 'flex',
+  alignItems: 'center',
+  fontSize: '1rem',
+}));
 
-
-    return (
-      <>
-        <Grid size={{ xs: 6, md: 2 }} display={"flex"} justifyContent={'center'}>
-            <StyleTech>
-                {children}
-            </StyleTech>
-        </Grid>
-      </>
-    )
-  }
-  
-
-  const StyleTech = styled("div")(({theme})=> ({
-    border: `1px solid ${theme.palette.primary.main}`,
-    borderRadius: '3px',
-    width: 150,
-    height: 40,
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent:'center',
-    color: theme.palette.primary.contrastText,
-
-    '&:hover': {
-      backgroundColor:theme.palette.secondary.light
-    }
-  }))
-
-  export default StyledTech
-  
+export default StyledTech;
